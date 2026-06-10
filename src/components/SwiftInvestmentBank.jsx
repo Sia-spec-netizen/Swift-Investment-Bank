@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 
 /* ─────────────────────────────────────────────
    THEME
@@ -650,7 +650,7 @@ export default function SwiftInvestmentBank() {
                     <div style={{color:T.textSm,fontSize:11,marginBottom:12}}>Available: {fmtUSD(balance)} · Limit: $5,000,000/day</div>
                     <div style={{display:"flex",gap:8,marginBottom:16}}>
                       {[5000,25000,100000,500000].map(v=>(
-                        <button key={v} onClick={()=>setTxAmt(String(v))} style={{flex:1,padding:"8px 4px",border:`1.5px solid ${txAmt==v?T.navyMid:T.border}`,borderRadius:9,background:txAmt==v?"#f0f4ff":"#fff",color:txAmt==v?T.navyMid:T.textSm,fontSize:10,cursor:"pointer",fontWeight:txAmt==v?700:400,fontFamily:"'DM Sans',sans-serif",transition:"all .15s"}}>
+                        <button key={v} onClick={()=>setTxAmt(String(v))} style={{flex:1,padding:"8px 4px",border:`1.5px solid ${txAmt===String(v)?T.navyMid:T.border}`,borderRadius:9,background:txAmt===String(v)?"#f0f4ff":"#fff",color:txAmt===String(v)?T.navyMid:T.textSm,fontSize:10,cursor:"pointer",fontWeight:txAmt===String(v)?700:400,fontFamily:"'DM Sans',sans-serif",transition:"all .15s"}}>
                           ${v>=1000000?v/1000000+"M":v/1000+"K"}
                         </button>
                       ))}
