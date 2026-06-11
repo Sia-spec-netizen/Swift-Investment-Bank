@@ -1,8 +1,7 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef
+ } from "react";
 
-/* ─────────────────────────────────────────────
-   THEME
-───────────────────────────────────────────── */
+
 
 
 const T = {
@@ -31,9 +30,7 @@ const T = {
   amberLt: "#FEF3CD",
 };
 
-/* ─────────────────────────────────────────────
-   STATIC DATA  (will be updated by state)
-───────────────────────────────────────────── */
+
 const SAVED_PAYEES = [
   { id:1, name:"Morgan Blackwell", bank:"Chase Bank",    acct:"••••7821", routing:"021000021", avatar:"MB", color:"#1A6FE8" },
   { id:2, name:"Diana Rothschild", bank:"Goldman Sachs", acct:"••••4432", routing:"026009593", avatar:"DR", color:"#0E7C4A" },
@@ -98,8 +95,8 @@ export default function SwiftInvestmentBank() {
   const [toast, setToast]           = useState(null);
 
   /* ── Transfer ── */
-  const [txStep, setTxStep]         = useState(0); // 0 form, 1 review, 2 otp, 3 success, 4 support
-  const [recipientMode, setRecipientMode] = useState("saved"); // saved | new
+  const [txStep, setTxStep]         = useState(0); 
+  const [recipientMode, setRecipientMode] = useState("saved");
   const [selPayee, setSelPayee]     = useState(null);
   const [newAcct, setNewAcct]       = useState({ name:"", bank:"", routing:"", account:"", note:"" });
   const [txAmt, setTxAmt]           = useState("");
@@ -650,7 +647,7 @@ export default function SwiftInvestmentBank() {
                     <div style={{color:T.textSm,fontSize:11,marginBottom:12}}>Available: {fmtUSD(balance)} · Limit: $5,000,000/day</div>
                     <div style={{display:"flex",gap:8,marginBottom:16}}>
                       {[5000,25000,100000,500000].map(v=>(
-                        <button key={v} onClick={()=>setTxAmt(String(v))} style={{flex:1,padding:"8px 4px",border:`1.5px solid ${txAmt==v?T.navyMid:T.border}`,borderRadius:9,background:txAmt==v?"#f0f4ff":"#fff",color:txAmt==v?T.navyMid:T.textSm,fontSize:10,cursor:"pointer",fontWeight:txAmt==v?700:400,fontFamily:"'DM Sans',sans-serif",transition:"all .15s"}}>
+                        <button key={v} onClick={()=>setTxAmt(String(v))} style={{flex:1,padding:"8px 4px",border:`1.5px solid ${Number(txAmt)===v?T.navyMid:T.border}`,borderRadius:9,background:Number(txAmt)===v?"#f0f4ff":"#fff",color:Number(txAmt)===v?T.navyMid:T.textSm,fontSize:10,cursor:"pointer",fontWeight:Number(txAmt)===v?700:400,fontFamily:"'DM Sans',sans-serif",transition:"all .15s"}}>
                           ${v>=1000000?v/1000000+"M":v/1000+"K"}
                         </button>
                       ))}
